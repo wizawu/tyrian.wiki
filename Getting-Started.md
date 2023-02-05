@@ -24,7 +24,8 @@ You can find `package.json` and `tsconfig.json` created under the current direct
     "ansi-styles": "^5.1.0"
   },
   "mvnDependencies": {
-    "org.rapidoid:rapidoid-http-server": "5.5.5"
+    "com.sparkjava:spark-core": "2.5.5",
+    "org.slf4j:slf4j-simple": "1.7.21"
   }
 }
 ```
@@ -41,25 +42,24 @@ You can find Maven dependencies installed in `lib` and NPM dependencies installe
 
 ```ts
 import { blue, green, red } from "ansi-styles"
-const { App, On } = org.rapidoid.setup
+const Spark = spark.Spark
 
-App.run(["on.port=8080"])
-On.get("/blue").plain(`${blue.open}Hello${blue.close}\n`)
-On.get("/green").plain(`${green.open}Hello${green.close}\n`)
-On.get("/red").plain(`${red.open}Hello${red.close}\n`)
-
-java.lang.Thread.sleep(3600 * 1000)
+Spark.get("/blue", (req, res) => `${blue.open}Hello${blue.close}\n`)
+Spark.get("/green", (req, res) => `${green.open}Hello${green.close}\n`)
+Spark.get("/red", (req, res) => `${red.open}Hello${red.close}\n`)
 ```
 
-3. Build and run
+4. Build and run
 
-    ```
-    tyrian build main.ts
-    tyrian run main.js
-    ```
+```
+tyrian build main.ts
+tyrian run main.js
+```
 
-    You can test it in the command line.
+You can test it in the command line.
 
-    ```sh
-    curl http://127.0.0.1:8080/
-    ```
+```sh
+curl http://127.0.0.1:4567/blue
+curl http://127.0.0.1:4567/green
+curl http://127.0.0.1:4567/red
+```
