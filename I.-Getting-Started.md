@@ -11,8 +11,7 @@ Make sure you have `JDK`(from 8 to 14) and `gradle`(6 and upper) installed as we
 2. Initialize an empty project.
 
 ```sh
-mkdir /tmp/app
-cd /tmp/app
+mkdir /tmp/app && cd /tmp/app
 tyrian init
 ```
 
