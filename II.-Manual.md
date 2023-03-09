@@ -6,7 +6,7 @@
    java javap jjs gradle
    ```
 
-* Install npm (6 or upper).
+* Install npm (8 or upper).
 * Install tyrian from NPM registry.
     ```sh
     npm install -g tyrian
