@@ -6,7 +6,7 @@ Let's build a simple HTTP service, which returns colorful text.
 npm install -g tyrian
 ```
 
-Make sure you have `JDK`(from 8 to 14) and `gradle`(6 or upper) installed as well. 
+Make sure you have JDK (from 8 to 14) and [gradle](https://gradle.org/install/) (6 or upper) installed as well. 
 
 2. Initialize an empty project.
 
