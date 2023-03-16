@@ -29,12 +29,28 @@ As for NPM dependencies, you can just use the usual fields for them, such as `de
 
 ### 3. Import Java classes
 
-Here are some examples.
+Here are 3 ways to import Java classes in your TypeScript source.
+
+The most recommended way is to use `import X = com.example.X`. Then you can use `X` as a type or constructor, e.g.
+
+```ts
+import ArrayList = java.util.ArrayList
+const list: ArrayList<String> = new ArrayList()
+```
+
+If you would like to import some class as a type only, use `type X = com.example.X`.
+
+```ts
+type Raven = com.getsentry.raven.Raven
+const raven: Raven = RavenFactory.ravenInstance("DSN")
+```
+
+If you would like to use the constructor or static methods of a class, check out the following examples.
 
 ```ts
 const { Files, Paths } = java.nio.file
-const HttpURLConnection = java.net.HttpURLConnection
+Files.readString(Paths.get("..."))
 
-type Raven = com.getsentry.raven.Raven
-const raven: Raven = RavenFactory.ravenInstance("DSN")
+const URI = java.net.URI
+let uri = new URI("...")
 ```
